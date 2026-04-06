@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Express - Sistema de Gestión</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-text">EXPRESS</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active" data-page="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="orders.html" class="nav-item" data-page="orders">
+                    <span class="nav-icon">📋</span>
+                    <span>Órdenes</span>
+                </a>
+                <a href="inventory.html" class="nav-item" data-page="inventory">
+                    <span class="nav-icon">📦</span>
+                    <span>Inventario</span>
+                </a>
+                <a href="projects.html" class="nav-item" data-page="projects">
+                    <span class="nav-icon">🏗️</span>
+                    <span>Proyectos</span>
+                </a>
+                <a href="customers.html" class="nav-item" data-page="customers">
+                    <span class="nav-icon">👥</span>
+                    <span>Clientes</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">U</div>
+                    <div class="user-details">
+                        <div class="user-name">Usuario</div>
+                        <div class="user-role">Admin</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1>Dashboard</h1>
+                <div class="top-bar-actions">
+                    <input type="search" class="search-box" placeholder="Buscar...">
+                    <button class="btn-icon" title="Notificaciones">🔔</button>
+                    <button class="btn-icon" title="Configuración">⚙️</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Content -->
+                <section class="dashboard-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📋</div>
+                            <div class="stat-content">
+                                <h3>Órdenes Activas</h3>
+                                <p class="stat-value" id="activeOrders">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-content">
+                                <h3>Productos</h3>
+                                <p class="stat-value" id="totalProducts">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🏗️</div>
+                            <div class="stat-content">
+                                <h3>Proyectos</h3>
+                                <p class="stat-value" id="totalProjects">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-content">
+                                <h3>Clientes</h3>
+                                <p class="stat-value" id="totalCustomers">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <section class="card">
+                            <h2>Órdenes Recientes</h2>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Orden</th>
+                                        <th>Tipo</th>
+                                        <th>Producto</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentOrders">
+                                    <tr class="empty-state">
+                                        <td colspan="5">No hay órdenes</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section class="card">
+                            <h2>Stock Bajo</h2>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Artículo</th>
+                                        <th>Stock</th>
+                                        <th>Cantidad Mín.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lowStock">
+                                    <tr class="empty-state">
+                                        <td colspan="3">Todo el stock está bien</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
